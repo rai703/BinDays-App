@@ -51,7 +51,7 @@ dependencies:
   url_launcher: ^6.3.1
   flutter_native_splash: ^2.4.6
   in_app_review: ^2.0.10
-  home_widget: ^0.8.0
+  home_widget: ^0.10.0
 
 dev_dependencies:
   flutter_test:

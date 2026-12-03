@@ -5,6 +5,7 @@ import 'package:bindays_client/models/collector.dart';
 import 'package:flutter/material.dart';
 
 // Internal Imports
+import 'package:bindays_app/data/home_widget_manager.dart';
 import 'package:bindays_app/data/notifications_manager.dart';
 import 'package:bindays_app/data/models/bin_collection_notification.dart';
 import 'package:bindays_app/data/models/saved_location.dart';
@@ -39,6 +40,7 @@ class GlobalStateNotifier extends ChangeNotifier {
   Future<void> _persistLocations({bool reschedule = true}) async {
     await SharedPreferencesManager.setLocations(_locations);
     await SharedPreferencesManager.setSelectedLocationId(_selectedLocationId);
+    updateHomeWidgets();
     if (reschedule) {
       _notifyListenersAndRescheduleNotifications();
     } else {
@@ -71,6 +73,7 @@ class GlobalStateNotifier extends ChangeNotifier {
       SharedPreferencesManager.setSelectedLocationId(_selectedLocationId);
     }
 
+    updateHomeWidgets();
     _notifyListenersAndRescheduleNotifications();
   }
 
@@ -133,6 +136,7 @@ class GlobalStateNotifier extends ChangeNotifier {
   Future<void> setSelectedLocation(String id) async {
     _selectedLocationId = id;
     await SharedPreferencesManager.setSelectedLocationId(id);
+    updateHomeWidgets();
     notifyListeners();
   }
 
@@ -171,6 +175,11 @@ class GlobalStateNotifier extends ChangeNotifier {
       if (status != null) location.status = status;
     });
     await _persistLocations(reschedule: false);
+  }
+
+  /// Push the selected location's collections to the home screen widgets.
+  void updateHomeWidgets() {
+    HomeWidgetManager.update(selectedLocation);
   }
 
   /// Reschedule bin collection notifications from the current state.

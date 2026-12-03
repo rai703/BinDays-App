@@ -35,6 +35,26 @@
             android:name="flutterEmbedding"
             android:value="2" />
 
+        <!-- Home screen widgets -->
+        <receiver android:name=".ThisWeekWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_this_week_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/widget_this_week_info" />
+        </receiver>
+        <receiver android:name=".TwoWeekWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_two_week_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/widget_two_week_info" />
+        </receiver>
+
         <!-- Required for local notifications -->
         <receiver android:exported="false"
             android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />

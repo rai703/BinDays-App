@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_this_week_title">This week</string>
+    <string name="widget_next_week_title">Next week</string>
+    <string name="widget_two_week_label">This &amp; next week</string>
+    <string name="widget_this_week_description">Shows which bins are collected this week</string>
+    <string name="widget_two_week_description">Shows which bins are collected this week and next week</string>
+    <string name="widget_no_collections">No collections</string>
+    <string name="widget_set_up">Open BinDays to add your address</string>
+    <string name="widget_today">Today</string>
+    <string name="widget_tomorrow">Tomorrow</string>
+    <string name="widget_more">+%1$d more</string>
+</resources>

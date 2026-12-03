@@ -3,26 +3,11 @@ import 'package:bindays_client/models/bin.dart';
 import 'package:flutter/material.dart';
 
 // Internal Imports
+import 'package:bindays_app/extensions/bin_extension.dart';
 import 'package:bindays_app/notifiers/global_notifiers.dart';
 
 class BinIcon extends StatelessWidget {
   final Bin bin;
-
-  static const Map<String, Color> _binColours = {
-    "Red": Colors.red,
-    "Green": Colors.green,
-    "Light Green": Colors.lightGreen,
-    "Blue": Colors.blue,
-    "Light Blue": Colors.lightBlue,
-    "Black": Colors.black,
-    "Grey": Colors.grey,
-    "Yellow": Colors.yellow,
-    "Orange": Colors.orange,
-    "Purple": Colors.purple,
-    "Pink": Colors.pink,
-    "Brown": Colors.brown,
-    "White": Colors.white,
-  };
 
   static const int _alpha75percent = 191; // 0.75 * 255
   static const String _baseAssetPath = "assets/bin_icons/";
@@ -39,18 +24,9 @@ class BinIcon extends StatelessWidget {
 
   const BinIcon({super.key, required this.bin});
 
-  Color _resolveColour() {
-    final hex = bin.colourHex;
-    if (hex != null) {
-      final value = int.tryParse(hex.replaceAll('#', '0xff'));
-      if (value != null) return Color(value);
-    }
-    return _binColours[bin.colour] ?? Colors.grey;
-  }
-
   @override
   Widget build(BuildContext context) {
-    final Color binColour = _resolveColour();
+    final Color binColour = bin.toColour();
     final bool isWhite = binColour == Colors.white;
     final Brightness brightness = Theme.of(context).brightness;
 

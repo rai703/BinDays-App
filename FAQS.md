@@ -8,6 +8,10 @@ A: For any problems related to council data, please open an issue in the [**BinD
 
 A: Please [**create an issue**](https://github.com/BadgerHobbs/BinDays-App/issues) in this repository. Include details about your device, operating system, and the steps to reproduce the problem.
 
+**Q: Is there a home screen widget?**
+
+A: Yes. Long-press your home screen and add a BinDays widget. **This week** shows which bins are collected for the rest of this week, and **This & next week** shows this week and next week side by side. Weeks run Monday to Sunday, and the widgets show your currently selected address.
+
 **Q: Can you add a new feature?**
 
 A: We'd love to hear your ideas. Please [**create an issue**](https://github.com/BadgerHobbs/BinDays-App/issues) to start a discussion about your feature request.
